@@ -6,12 +6,7 @@ import components.standard.Standard;
  *
  * @param Song
  *            type of {@code MusicPlaylistKernel} entries
- * @mathmodel type MusicPlaylistKernel is modeled by string of T
- * @initially {@code
-* ():
-*  ensures
-*   this = <>
-* }
+ * 
  * @iterator ~this.seen * ~this.unseen = this
  */
 

@@ -9,12 +9,6 @@ import org.junit.Test;
  */
 public class SongTest1 {
 
-    /**
-     * Constructor for SongTest1.
-     */
-    public MusicPlaylist1(Song song) {
-
-    }
 
     @Test
     public void enqueueSongTest1() {

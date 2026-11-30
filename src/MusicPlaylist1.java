@@ -1,71 +1,117 @@
 import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * Represents a music playlist that extends MusicPlaylistSecondary.
  * MusicPlaylist class extends MusicPlaylistSecondary.
+ * 
+ * @param <T>
+ *         the type of the elements in this playlist
+ * 
+ * @convetion
+ *      $this.rep is not null  and
+ *      $this.rep does not contain null entries
+ * 
+ * 
+ * @correspondence
+ *      this = [value of $this.rep based on List's "proper sequence"]
  *
  */
 public class MusicPlaylist1 extends MusicPlaylistSecondary {
 
-    /**
-     * Creates a new instance of MusicPlaylist1.
-     */
-    public MusicPlaylist1(Song song) {
-        //TODO Auto-generated constructor stub
-    }
+    /*
+    * Private members -------------------------------------------------------- 
+    */
+
 
     /**
-     * Creates a new instance of MusicPlaylist1.
+     * * Representation of this.
      */
-    public MusicPlaylist1(Song dripAteez, Song wonderlandAteez) {
-        //TODO Auto-generated constructor stub
+     private List<Song> rep;
+
+    /**
+    * Creator of initial representation.
+    */
+    private void createNewRep() {
+        this.rep = new LinkedList<Song>();
     }
+
+    /*
+    * Constructors -------------------------------------------------------- 
+    */
+
+    /**
+    * No-argument constructor.
+     */
+    public MusicPlaylist1() {
+        this.createNewRep();
+    }
+
+    /*
+    * Do I need this?
+     */
+     public MusicPlaylist1(Song song) {
+        this.createNewRep();
+        this.enqueueSong(song);
+     }
+
+    /*
+    * Kernel methods -------------------------------------------------------- 
+    */
 
     @Override
     public final void enqueueSong(Song x) {
-        // TODO Auto-generated method stub
-        this.enqueueSong(x);
-
+        assert x != null : "Violation of: x is not null";
+        this.rep.add(x);
     }
 
     @Override
     public final Song dequeueSong() {
-        // TODO Auto-generated method stub
-        return this.dequeueSong();
+        assert this.length() > 0 : "Violation of: this /= <>";
+        return this.rep.remove(0); 
 
     }
 
     @Override
     public final int length() {
-        // TODO Auto-generated method stub
-        return this.length();
+        return this.rep.size();
     }
 
     @Override
     public final void clear() {
-        // TODO Auto-generated method stub
-        this.clear();
+        this.createNewRep();
+    }
 
+    /*
+    * Standard methods -------------------------------------------------------- 
+    */
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public final MusicPlaylist<Song> newInstance() {
+         try {
+            return this.getClass().getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("Cannot construct object of type " + this.getClass());
+        }
     }
 
     @Override
-    public final MusicPlaylist newInstance() {
-        // TODO Auto-generated method stub
-        return new MusicPlaylist1();
-
-    }
-
-    @Override
-    public final void transferFrom(MusicPlaylist arg0) {
-        // TODO Auto-generated method stub
-        this.transferFrom(arg0);
+    public final void transferFrom(MusicPlaylist<Song> source) {
+       assert source != null : "Violation of: source is not null";
+       assert source != this : "Violation of: source is not this";
+       assert source instanceof MusicPlaylist1<?>  "Violation of: source is of dynamic type Queue1L<?>";
+       
+       MusicPlaylist1<Song> localSource = (MusicPlaylist1<Song>) source;
+       this.rep = localSource.rep;
+       localSource.createNewRep();
 
     }
 
     @Override
     public final Iterator<Song> iterator() {
-        // TODO Auto-generated method stub
-        return this.iterator();
+        return this.rep.iterator();
     }
 
 }

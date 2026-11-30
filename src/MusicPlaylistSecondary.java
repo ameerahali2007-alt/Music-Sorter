@@ -60,6 +60,4 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
     }
 
-    // Think about Rotate.
-
 }
