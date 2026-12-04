@@ -46,7 +46,7 @@ the following form: YYYY.0M.0D.
 - Fixed the code in Secondary
 - Renaming files (standard = MusicPlaylist)
 
-## [2026.10.28]
+## [2026.10.29]
 
 ## Added
 - MusicPlaylist1:
@@ -67,6 +67,10 @@ the following form: YYYY.0M.0D.
 
 ## [2026.11.29]
 - working on fixing teacher comments: 
+
+## [2026.12.03]
+- Hate that I've been so busy lol
+- Updated Song Test 1: I was trying to update it based on teacher comment (confused :<)
 
 
 ## [2026.01.07]
