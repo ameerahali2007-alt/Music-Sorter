@@ -60,4 +60,23 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
     }
 
+    //Hash code
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    //equals
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
+
+    //toString
+    @Override
+    public String toString() {
+        return super.toString();
+    }
+
+
 }
