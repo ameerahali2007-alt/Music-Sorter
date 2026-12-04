@@ -9,9 +9,26 @@ import org.junit.Test;
  */
 public class SongTest1 {
 
+    //Is this right?
+    private MusicPlaylist1 createFromArgsTest(Song... args) {
+        MusicPlaylist1 playlist = new MusicPlaylist1();
+        for (Song s : args) {
+            playlist.enqueueSong(s);
+        }
+        return playlist;
+    }
+    
+    private MusicPlaylist1 createFromArgsRef(Song... args) {
+        MusicPlaylist1 playlist = new MusicPlaylist1();
+        for (Song s : args) {
+            playlist.enqueueSong(s);
+        }
+        return playlist;
+    }
 
     @Test
     public void enqueueSongTest1() {
+      
         Song dripAteez = new Song("Drip", "Ateez");
         MusicPlaylist1 ateezPlaylist = new MusicPlaylist1(dripAteez);
 
@@ -22,6 +39,20 @@ public class SongTest1 {
                 wonderlandAteez);
         assertEquals(expected, ateezPlaylist);
     }
+    
+    //Is this right?
+     @Test
+    public void enqueueSongTest2() {
+      Song s1 = new Song("Odo", "Ado");
+    
+      MusicPlaylist1 test = this.createFromArgsTest();
+      MusicPlaylist1 expected = this.createFromArgsRef(s1);
+
+      test.enqueueSong(s1);
+
+      assertEquals(expected, test);
+    }
+
 
     @Test
     public void dequeueSongTest1() {
