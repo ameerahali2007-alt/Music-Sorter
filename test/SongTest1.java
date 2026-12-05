@@ -25,20 +25,6 @@ public class SongTest1 {
         }
         return playlist;
     }
-
-    @Test
-    public void enqueueSongTest1() {
-      
-        Song dripAteez = new Song("Drip", "Ateez");
-        MusicPlaylist1 ateezPlaylist = new MusicPlaylist1(dripAteez);
-
-        Song wonderlandAteez = new Song("Wonderland", "Ateez");
-        ateezPlaylist.enqueueSong(wonderlandAteez);
-
-        MusicPlaylist1 expected = new MusicPlaylist1(dripAteez,
-                wonderlandAteez);
-        assertEquals(expected, ateezPlaylist);
-    }
     
     //Is this right?
      @Test
@@ -53,6 +39,19 @@ public class SongTest1 {
       assertEquals(expected, test);
     }
 
+        @Test
+    public void enqueueSongTest1() {
+      
+        Song dripAteez = new Song("Drip", "Ateez");
+        MusicPlaylist1 ateezPlaylist = new MusicPlaylist1(dripAteez);
+
+        Song wonderlandAteez = new Song("Wonderland", "Ateez");
+        ateezPlaylist.enqueueSong(wonderlandAteez);
+
+        MusicPlaylist1 expected = new MusicPlaylist1(dripAteez,
+                wonderlandAteez);
+        assertEquals(expected, ateezPlaylist);
+    } 
 
     @Test
     public void dequeueSongTest1() {

@@ -72,6 +72,10 @@ the following form: YYYY.0M.0D.
 - Hate that I've been so busy lol
 - Updated Song Test 1: I was trying to update it based on teacher comment (confused :<)
 
+## [2026.12.04]
+- Added: equal, toString, hashCode
+
+
 
 ## [2026.01.07]
 
