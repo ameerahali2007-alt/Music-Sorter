@@ -29,6 +29,49 @@ public class SongTest1 {
         return playlist;
     }
 
+
+    /**
+     * Constructor Test ----------------------------------------------
+     */
+
+
+    /**
+     * 1: This is a test of the constructor method: No songs in playlist
+     */
+    @Test 
+    public void constructorTest1() {
+        MusicPlaylist1 test = this.createFromArgsTest();
+        MusicPlaylist1 expected = this.createFromArgsRef();
+
+        assertEquals(expected, test);
+    }
+
+    /**
+     * 2: This is a test of the constructor method: One song in playlist
+     */
+    @Test 
+    public void constructorTest2() {
+        Song s1 = new Song("Odo", "Ado");
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);     
+
+        assertEquals(expected, test);
+    }
+
+    /**
+     * 3: This is a test of the constructor method: Multiple songs in playlist
+     */
+    @Test
+    public void constructorTest3() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        Song s3 = new Song("Dynamite", "BTS");
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2, s3);
+
+        assertEquals(expected, test);
+    }
+
     /*
     * Kernel method ----------------------------------------------
     */
@@ -167,13 +210,54 @@ public class SongTest1 {
         int expectedLength = 0;
         assertEquals(expectedLength, actualLength);
     }
+
+     /**
+     * 10: This is a test of the clear method: No songs in playlist
+     */
+    @Test
+    public void clearTest1() {
+        MusicPlaylist1 test = this.createFromArgsTest();
+        test.clear();
+
+        MusicPlaylist1 expected = this.createFromArgsRef();
+        assertEquals(expected, test);
+    }
+
+     /**
+     * 11: This is a test of the clear method: One song in playlist
+     */
+    @Test
+    public void clearTest2() {
+        Song s1 = new Song("Odo", "Ado");
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        test.clear();
+
+        MusicPlaylist1 expected = this.createFromArgsRef();
+        assertEquals(expected, test);
+    }
+
+     /**
+     * 12: This is a test of the clear method: Multiple songs in playlist
+     */
+    @Test
+    public void clearTest3() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        Song s3 = new Song("Dynamite", "BTS");
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
+        test.clear(); 
+
+        MusicPlaylist1 expected = this.createFromArgsRef();
+        assertEquals(expected, test);
+    }
+
     
     /*
     *  Common Methods(from Object) ----------------------------------------------
     */
 
     /**
-     * 10: This is a test of the toString method: No songs in playlist
+     * 13: This is a test of the toString method: No songs in playlist
      */
     @Test 
     public void testToString1() {
@@ -185,7 +269,7 @@ public class SongTest1 {
     }
 
     /**
-     * 11: This is a test of the toString method: One song in playlist
+     * 14: This is a test of the toString method: One song in playlist
      */
     @Test 
     public void testToString2() {
@@ -200,7 +284,7 @@ public class SongTest1 {
 
 
     /**
-     * 12: This is a test of the toString method: Multiple songs in playlist
+     * 15: This is a test of the toString method: Multiple songs in playlist
      */
     @Test 
     public void testToString3() {
@@ -216,7 +300,7 @@ public class SongTest1 {
     }
 
     /**
-     * 13: This is a test of the equals method: No songs in playlist
+     * 16: This is a test of the equals method: No songs in playlist
      */
     @Test
     public void testEquals1() {
@@ -227,7 +311,7 @@ public class SongTest1 {
     }
 
     /**
-     * 14: This is a test of the equals method: One song in playlist
+     * 17: This is a test of the equals method: One song in playlist
      */
     @Test
     public void testEquals2() {
@@ -239,7 +323,7 @@ public class SongTest1 {
 }
 
      /**
-     * 14: This is a test of the equals method: More than one songs in playlist
+     * 18: This is a test of the equals method: More than one songs in playlist
      */
     @Test
     public void testEquals3() {
@@ -252,7 +336,7 @@ public class SongTest1 {
     }
 
     /**
-     * 15: This is a test of the hashCode method: One song in playlist
+     * 19: This is a test of the hashCode method: One song in playlist
      */
     @Test1
     public void testHashCode1() {
@@ -265,7 +349,7 @@ public class SongTest1 {
     }
 
     /**
-     * 16: This is a test of the hashCode method: One song in playlist
+     * 20: This is a test of the hashCode method: One song in playlist
      */
     @Test1
     public void testHashCode2() {
@@ -279,7 +363,7 @@ public class SongTest1 {
     }
 
     /**
-     * 17: This is a test of the hashCode method: No songs in playlist
+     * 21: This is a test of the hashCode method: No songs in playlist
      */
     @Test1
     public void testHashCode3() {
