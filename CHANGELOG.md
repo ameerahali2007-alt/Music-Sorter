@@ -80,6 +80,10 @@ the following form: YYYY.0M.0D.
 - Added Tests: equal, toString, hashCode
 - Updated all other tests.
 
+## [2026.12.07]
+- Updating the test for Secondary and playlist1 methods
+- Updating Main2: Making "juggling more than one instance of an object" and combining them. 
+
 
 ## [2026.01.07]
 

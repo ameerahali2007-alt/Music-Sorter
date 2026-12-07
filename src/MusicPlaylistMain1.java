@@ -71,5 +71,7 @@ public class MusicPlaylistMain1 {
                         "Thank you for using the City Pop Playlist. Goodbye!");
             }
         }
+        in.close();
+        out.close();
     }
 }
