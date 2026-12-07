@@ -1,5 +1,5 @@
 import java.util.Comparator;
-import java.util.Queue;
+import java.util.Iterator;
 
 /**
  *
@@ -66,45 +66,45 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
     @Override
     public int hashCode() {
         //Example
-        int result = 0; 
+        int result = 0;
         int n = 2;
-  
+
         final int prime = 31;
         final int multiplier = 37;
-        
+
         //CHECKY:
-        Iterator<T> it = this.iterator();
+        Iterator<Song> it = this.iterator();
         int i = 0;
-        while(i < n && it.hasNext()) {
-            T x = it.next();
+        while (i < n && it.hasNext()) {
+            Song x = it.next();
             result = prime * result + multiplier * x.hashCode();
             i++;
         }
-        
+
         return result;
     }
 
     //equals
     @Override
     public boolean equals(Object obj) {
-        boolean equals = false; 
-        
+        boolean equals = false;
+
         if (this == obj) {
             equals = true;
         }
         if (!(obj instanceof MusicPlaylistSecondary)) {
             equals = false;
         }
-        MusicPlaylist<?> q = (MusicPlaylist<?>) obj;
+        MusicPlaylist q = (MusicPlaylist) obj;
         if (this.length() != q.length()) {
             equals = false;
         }
 
-        //PLEASE CHECKY: 
-        Iterator<T> itThis = this.iterator();
+        //PLEASE CHECKY:
+        Iterator<Song> itThis = this.iterator();
         Iterator<?> itOther = q.iterator();
         while (itThis.hasNext() && itOther.hasNext()) {
-            T x = itThis.next();
+            Song x = itThis.next();
             Object y = itOther.next();
             if (!x.equals(y)) {
                 equals = false;
@@ -121,6 +121,7 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         sb.append("MusicPlaylistSecondary{");
         sb.append("length=").append(this.length());
         sb.append(", songs=[");
+
         Iterator<Song> it = this.iterator();
         while (it.hasNext()) {
             Song song = it.next();
@@ -129,10 +130,10 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
                 sb.append(", ");
             }
         }
-        //CHECKY: 
+
+        //CHECKY:
         sb.append("]}");
         return sb.toString();
     }
-
 
 }

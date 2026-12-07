@@ -1,6 +1,5 @@
 import static org.junit.Assert.assertEquals;
-
-import java.beans.Transient;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -12,8 +11,8 @@ import org.junit.Test;
 public class SongTest2 {
 
     /*
-    * Constructor ----------------------------------------------
-    */
+     * Constructor ----------------------------------------------
+     */
 
     private MusicPlaylist1 createFromArgsTest(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
@@ -22,7 +21,7 @@ public class SongTest2 {
         }
         return playlist;
     }
-    
+
     private MusicPlaylist1 createFromArgsRef(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {
@@ -32,98 +31,98 @@ public class SongTest2 {
     }
 
     /*
-    * My Secondary Methods ----------------------------------------------
-    */
+     * My Secondary Methods ----------------------------------------------
+     */
 
-
-    /** 
-    * 1: This is a test of the flipList method: One song in playlist
+    /**
+     * 1: This is a test of the flipList method: One song in playlist
      */
     @Test
     public void flipListTest1() {
-       Song s1 = new Song("Odo", "Ado");
-       MusicPlaylist1 test = this.createFromArgsTest(s1); 
-       MusicPlaylist1 expected = this.createFromArgsRef(s1);
-      
-       test.flipList();
-       assertEquals(expected, test);
+        Song s1 = new Song("Odo", "Ado");
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);
+
+        test.flipList();
+        assertEquals(expected, test);
     }
 
     /**
-    * 2: This is a test of the flipList method: Multiple song in playlist
+     * 2: This is a test of the flipList method: Multiple song in playlist
      */
     @Test
     public void flipListTest2() {
-       Song s1 = new Song("Odo", "Ado");
-       Song s2 = new Song("Drip", "Ateez");
-       Song s3 = new Song("Halazia", "Ateez");
-       MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
-        
-       MusicPlaylist1 expected = this.createFromArgsRef(s3, s2, s1);
-       test.flipList();
-       assertEquals(expected, test);
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        Song s3 = new Song("Halazia", "Ateez");
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
+
+        MusicPlaylist1 expected = this.createFromArgsRef(s3, s2, s1);
+        test.flipList();
+        assertEquals(expected, test);
     }
 
     /**
-    * 3: This is a test of the flipList method: Multiple song in playlist
+     * 3: This is a test of the flipList method: Multiple song in playlist
      */
     @Test
     public void flipListTest3() {
-       Song s1 = new Song("Odo", "Ado");
-       Song s2 = new Song("Drip", "Ateez");
-       Song s3 = new Song("Halazia", "Ateez");
-       Song s4 = new Song("Turbulence", "Ateez");
-       Song s5 = new Song("Guerrilla", "Ateez");
-       Song s6 = new Song("Eternal Sunshine", "Ateez");
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        Song s3 = new Song("Halazia", "Ateez");
+        Song s4 = new Song("Turbulence", "Ateez");
+        Song s5 = new Song("Guerrilla", "Ateez");
+        Song s6 = new Song("Eternal Sunshine", "Ateez");
 
-       MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3,s4, s5, s6);
-        
-       MusicPlaylist1 expected = this.createFromArgsRef(s6, s5, s4, s3, s2, s1);
-       test.flipList();
-       assertEquals(expected, test);
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3, s4, s5, s6);
+
+        MusicPlaylist1 expected = this.createFromArgsRef(s6, s5, s4, s3, s2,
+                s1);
+        test.flipList();
+        assertEquals(expected, test);
     }
 
     /**
-    * 4: This is a test of the flipList method: No songs in playlist
+     * 4: This is a test of the flipList method: No songs in playlist
      */
     @Test
     public void flipListTest4() {
-       MusicPlaylist1 test = this.createFromArgsTest(); 
-       MusicPlaylist1 expected = this.createFromArgsRef();
+        MusicPlaylist1 test = this.createFromArgsTest();
+        MusicPlaylist1 expected = this.createFromArgsRef();
 
-       test.flipList();
-       assertEquals(expected, test);
+        test.flipList();
+        assertEquals(expected, test);
     }
 
     /**
-    * 5: This is a test of the frontOfList method: One song in playlist
+     * 5: This is a test of the frontOfList method: One song in playlist
      */
     @Test
     public void frontOfListTest1() {
         Song s1 = new Song("Odo", "Ado");
-        MusicPlaylist1 test = this.createFromArgsTest(s1); 
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
 
         Song front = test.frontOfList(test);
         assertEquals(s1, front);
     }
 
-     /**
-    * 6: This is a test of the frontOfList method: More than one songs in playlist
+    /**
+     * 6: This is a test of the frontOfList method: More than one songs in
+     * playlist
      */
     @Test
     public void frontOfListTest2() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
-        
+
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
         Song front = test.frontOfList(test);
         assertEquals(s1, front);
     }
 
-
     /**
-    * 7: This is a test of the replaceFront method: One song in playlist
+     * 7: This is a test of the replaceFront method: One song in playlist
      */
     @Test
     public void replaceFrontTest1() {
@@ -138,7 +137,8 @@ public class SongTest2 {
     }
 
     /**
-    * 8: This is a test of the replaceFront method: More than one songs in playlist
+     * 8: This is a test of the replaceFront method: More than one songs in
+     * playlist
      */
     @Test
     public void replaceFrontTest2() {
@@ -146,7 +146,6 @@ public class SongTest2 {
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
         Song s4 = new Song("Turbulence", "Ateez");
-
 
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
         MusicPlaylist1 expected = this.createFromArgsRef(s4, s2, s3);
@@ -157,7 +156,8 @@ public class SongTest2 {
     }
 
     /**
-    * 9: This is a test of the replaceFront method: More than one songs in playlist
+     * 9: This is a test of the replaceFront method: More than one songs in
+     * playlist
      */
     @Test
     public void replaceFrontTest3() {
@@ -174,14 +174,14 @@ public class SongTest2 {
     }
 
     /**
-    * 10: This is a test of the replaceFront method: More than one songs in playlist
-    */
+     * 10: This is a test of the replaceFront method: More than one songs in
+     * playlist
+     */
     @Test
     public void replaceFrontTest4() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
-
 
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
         MusicPlaylist1 expected = this.createFromArgsRef(s3, s2, s3);
@@ -192,10 +192,10 @@ public class SongTest2 {
     }
 
     /**
-    * 10: This is a test of the replaceFront method: No songs in playlist
-    */
+     * 11: This is a test of the replaceFront method: No songs in playlist
+     */
     @Test
-    public void replaceFrontTest4() {
+    public void replaceFrontTest5() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest();
@@ -207,37 +207,37 @@ public class SongTest2 {
     }
 
     /**
-     *  Standard methods --------------------------------------------------------
+     * Standard methods --------------------------------------------------------
      */
 
     /**
-     * 11: New instance test with no songs in the playlist
+     * 12: New instance test with no songs in the playlist
      */
-    @Test 
+    @Test
     public void testnewInstance1() {
-      MusicPlaylist1 test = this.createFromArgsTest();
-      
-      MusicPlaylist result = test.newInstance();
-      
-      assertEquals(0, result.length());
-      assertTrue(result instanceof MusicPlaylist1);
+        MusicPlaylist1 test = this.createFromArgsTest();
+
+        MusicPlaylist result = test.newInstance();
+
+        assertEquals(0, result.length());
+        assertTrue(result instanceof MusicPlaylist1);
     }
 
     /**
      * 12: New instance test with songs in the playlist
      */
-     @Test 
+    @Test
     public void testnewInstance2() {
-    Song s1 = new Song("Odo", "Ado");
-    Song s2 = new Song("Drip", "Ateez");
-    MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
-    MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
-      
-    MusicPlaylist result = test.newInstance();
-      
-      assertEquals(0, result.length());
-      assertTrue(result instanceof MusicPlaylist1);
-      assertEquals(expected, test);
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
+
+        MusicPlaylist result = test.newInstance();
+
+        assertEquals(0, result.length());
+        assertTrue(result instanceof MusicPlaylist1);
+        assertEquals(expected, test);
     }
 
     /**
@@ -247,65 +247,57 @@ public class SongTest2 {
     public void testTransferFrom1() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
-        
+
         MusicPlaylist1 origins = this.createFromArgsTest(s1, s2);
         MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
         MusicPlaylist1 test = this.createFromArgsTest();
-    
-        
+
         test.transferFrom(origins);
-       
-        assertEquals(expected, test); 
+
+        assertEquals(expected, test);
         assertEquals(0, origins.length());
     }
 
-     /**
+    /**
      * 14: TransferFrom test: One song in the playlist
      */
     @Test
     public void testTransferFrom2() {
         Song s1 = new Song("Odo", "Ado");
-        
+
         MusicPlaylist1 origins = this.createFromArgsTest(s1);
         MusicPlaylist1 expected = this.createFromArgsRef(s1);
         MusicPlaylist1 test = this.createFromArgsTest();
-    
-        
+
         test.transferFrom(origins);
-       
-        assertEquals(expected, test); 
+
+        assertEquals(expected, test);
         assertEquals(0, origins.length());
     }
 
-     /**
+    /**
      * 15: TransferFrom test: Non-empty playlist becoming an empty playlist
      */
     @Test
     public void testTransferFrom3() {
         Song s1 = new Song("Odo", "Ado");
-        
+
         MusicPlaylist1 origins = this.createFromArgsTest();
         MusicPlaylist1 expected = this.createFromArgsRef();
         MusicPlaylist1 test = this.createFromArgsTest(s1);
-        
+
         test.transferFrom(origins);
-       
-        assertEquals(expected, test); 
+
+        assertEquals(expected, test);
         assertEquals(0, origins.length());
     }
 
-
     /**
-     * Iterator. 
+     * Iterator.
      */
-    @Test 
+    @Test
     public void testIterator() {
-    
-
 
     }
-
-
-
 
 }
