@@ -6,7 +6,7 @@ import components.standard.Standard;
  *
  * @param Song
  *            type of {@code MusicPlaylistKernel} entries
- * 
+ *
  * @iterator ~this.seen * ~this.unseen = this
  */
 

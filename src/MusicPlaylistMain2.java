@@ -8,7 +8,7 @@ import components.simplewriter.SimpleWriter1L;
  */
 public class MusicPlaylistMain2 {
 
-    //Wait, can I put this here? Or is the a secodary method? 
+    //Wait, can I put this here? Or is the a secodary method?
     /**
      * PartyMix: Combination of all the songs in the different playlists.
      *
@@ -20,17 +20,11 @@ public class MusicPlaylistMain2 {
         MusicPlaylist1 combined = new MusicPlaylist1();
         for (MusicPlaylist1 playlist : playlists) {
             for (Song song : playlist) {
-                while(song.length() > 0) {
-                    combined.enqueueSong(song);
-                    song = playlist.dequeueSong();
-                }
+                combined.enqueueSong(song);
             }
         }
         return combined;
     }
-
-
-
 
     /**
      * Entry point for the Music Playlist application.
@@ -47,7 +41,7 @@ public class MusicPlaylistMain2 {
         MusicPlaylist1 blackPinkMix = new MusicPlaylist1();
         MusicPlaylist1 aespaMix = new MusicPlaylist1();
 
-        //Ateez Mix: 
+        //Ateez Mix:
         ateezMix.enqueueSong(new Song("Crazy Form", "Ateez"));
         ateezMix.enqueueSong(new Song("Halazia", "Ateez"));
         ateezMix.enqueueSong(new Song("Guerilla", "Ateez"));
@@ -68,19 +62,20 @@ public class MusicPlaylistMain2 {
         aespaMix.enqueueSong(new Song("WDA", "Aespa"));
 
         //Party Mix: Combination of all the songs in the different playlists.
-        MusicPlaylist1 partyMix = partyMix(ateezMix, strayKidsMix, blackPinkMix, aespaMix);
+        MusicPlaylist1 partyMix = partyMix(ateezMix, strayKidsMix, blackPinkMix,
+                aespaMix);
 
-        //To Mix up the list more: 
-        partyMix.flipList(); 
+        //To Mix up the list more:
+        partyMix.flipList();
 
         //To display the list of songs in the partyMix playlist:
         out.println("Party Mix Playlist: ");
         for (Song song : partyMix) {
-            out.println(song); 
+            out.println(song);
         }
 
         in.close();
         out.close();
     }
-    
+
 }
