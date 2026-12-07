@@ -9,10 +9,6 @@ import org.junit.Test;
  */
 public class SongTest1 {
 
-    /*
-    * Constructor ----------------------------------------------
-    */
-
     private MusicPlaylist1 createFromArgsTest(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {
@@ -31,7 +27,7 @@ public class SongTest1 {
 
 
     /**
-     * Constructor Test ----------------------------------------------
+     * Constructor ----------------------------------------------
      */
 
 
