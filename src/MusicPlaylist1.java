@@ -6,7 +6,7 @@ import java.util.List;
  * Represents a music playlist that extends MusicPlaylistSecondary.
  * MusicPlaylist class extends MusicPlaylistSecondary.
  * 
- * @param <T>
+ * @param Song
  *         the type of the elements in this playlist
  * 
  * @convetion

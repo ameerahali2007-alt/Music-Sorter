@@ -1,4 +1,5 @@
 import java.util.Comparator;
+import java.util.Queue;
 
 /**
  *
@@ -60,22 +61,77 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
     }
 
-    //Hash code
+    //Common Methods from Object.
+
     @Override
     public int hashCode() {
-        return super.hashCode();
+        //Example
+        int result = 0; 
+        int n = 2;
+  
+        final int prime = 31;
+        final int multiplier = 37;
+        
+        //CHECKY:
+        Iterator<T> it = this.iterator();
+        int i = 0;
+        while(i < n && it.hasNext()) {
+            T x = it.next();
+            result = prime * result + multiplier * x.hashCode();
+            i++;
+        }
+        
+        return result;
     }
 
     //equals
     @Override
     public boolean equals(Object obj) {
-        return super.equals(obj);
+        boolean equals = false; 
+        
+        if (this == obj) {
+            equals = true;
+        }
+        if (!(obj instanceof MusicPlaylistSecondary)) {
+            equals = false;
+        }
+        MusicPlaylist<?> q = (MusicPlaylist<?>) obj;
+        if (this.length() != q.length()) {
+            equals = false;
+        }
+
+        //PLEASE CHECKY: 
+        Iterator<T> itThis = this.iterator();
+        Iterator<?> itOther = q.iterator();
+        while (itThis.hasNext() && itOther.hasNext()) {
+            T x = itThis.next();
+            Object y = itOther.next();
+            if (!x.equals(y)) {
+                equals = false;
+            }
+        }
+
+        return equals;
     }
 
     //toString
     @Override
     public String toString() {
-        return super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("MusicPlaylistSecondary{");
+        sb.append("length=").append(this.length());
+        sb.append(", songs=[");
+        Iterator<Song> it = this.iterator();
+        while (it.hasNext()) {
+            Song song = it.next();
+            sb.append(song.toString());
+            if (it.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        //CHECKY: 
+        sb.append("]}");
+        return sb.toString();
     }
 
 
