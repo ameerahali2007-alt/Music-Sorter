@@ -173,4 +173,122 @@ public class SongTest1 {
     *  Common Methods(from Object) ----------------------------------------------
     */
 
+    /**
+     * 10: This is a test of the toString method: No songs in playlist
+     */
+    @Test 
+    public void testToString1() {
+        MusicPlaylist1 test = this.createFromArgsTest();
+        String actualString = test.toString();
+
+        String expectedString = "[]";
+        assertEquals(expectedString, actualString);
+    }
+
+    /**
+     * 11: This is a test of the toString method: One song in playlist
+     */
+    @Test 
+    public void testToString2() {
+        Song s1 = new Song("Odo", "Ado");
+
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        String actualString = test.toString();
+
+        String expectedString = "[Odo by Ado]";
+        assertEquals(expectedString, actualString);
+    }
+
+
+    /**
+     * 12: This is a test of the toString method: Multiple songs in playlist
+     */
+    @Test 
+    public void testToString3() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        Song s3 = new Song("Dynamite", "BTS");
+
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
+        String actualString = test.toString();
+
+        String expectedString = "[Odo by Ado, Drip by Ateez, Dynamite by BTS]";
+        assertEquals(expectedString, actualString);
+    }
+
+    /**
+     * 13: This is a test of the equals method: No songs in playlist
+     */
+    @Test
+    public void testEquals1() {
+        MusicPlaylist1 test = this.createFromArgsTest();
+        MusicPlaylist1 expected = this.createFromArgsRef();     
+
+        assertTrue(test.equals(expected));
+    }
+
+    /**
+     * 14: This is a test of the equals method: One song in playlist
+     */
+    @Test
+    public void testEquals2() {
+        Song s1 = new Song("Odo", "Ado");
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);     
+        
+        assertTrue(test.equals(expected));
+}
+
+     /**
+     * 14: This is a test of the equals method: More than one songs in playlist
+     */
+    @Test
+    public void testEquals3() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);   
+
+        assertTrue(test.equals(expected));
+    }
+
+    /**
+     * 15: This is a test of the hashCode method: One song in playlist
+     */
+    @Test1
+    public void testHashCode1() {
+        Song s1 = new Song("Odo", "Ado");
+
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);
+    
+        assertEquals(expected.hashCode(), test.hashCode());
+    }
+
+    /**
+     * 16: This is a test of the hashCode method: One song in playlist
+     */
+    @Test1
+    public void testHashCode2() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+
+        MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
+
+        assertEquals(expected.hashCode(), test.hashCode());
+    }
+
+    /**
+     * 17: This is a test of the hashCode method: No songs in playlist
+     */
+    @Test1
+    public void testHashCode3() {
+        MusicPlaylist1 test = this.createFromArgsTest();
+        MusicPlaylist1 expected = this.createFromArgsRef();
+
+        assertEquals(expected.hashCode(), test.hashCode());
+    }
+
+
 }
