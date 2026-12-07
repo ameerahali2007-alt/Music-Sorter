@@ -8,7 +8,7 @@ import components.simplewriter.SimpleWriter1L;
  */
 public class MusicPlaylistMain2 {
 
-    //Wait, can I put this here? Or is the a secodary method???
+    //Wait, can I put this here? Or is the a secodary method? 
     /**
      * PartyMix: Combination of all the songs in the different playlists.
      *
@@ -20,7 +20,10 @@ public class MusicPlaylistMain2 {
         MusicPlaylist1 combined = new MusicPlaylist1();
         for (MusicPlaylist1 playlist : playlists) {
             for (Song song : playlist) {
-                combined.enqueueSong(song);
+                while(song.length() > 0) {
+                    combined.enqueueSong(song);
+                    song = playlist.dequeueSong();
+                }
             }
         }
         return combined;
