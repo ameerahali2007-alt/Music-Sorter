@@ -35,7 +35,7 @@ public class SongTest1 {
     */
     
     /*
-    * This is a test of the enqueueSong method: One added
+    * 1: This is a test of the enqueueSong method: One added
      */
      @Test
     public void enqueueSongTest1() {
@@ -50,7 +50,7 @@ public class SongTest1 {
     }
 
     /**
-     *  This is a test of the enqueueSong method: Multiple added
+     * 2: This is a test of the enqueueSong method: Multiple added
      */
     @Test
     public void enqueueSongTest2() {
@@ -66,7 +66,7 @@ public class SongTest1 {
     } 
 
     /**
-     *  This is a test of the enqueueSong method: None added
+     * 3: This is a test of the enqueueSong method: None added
      */
     @Test
     public void enqueueSongTest3() {
@@ -78,7 +78,7 @@ public class SongTest1 {
     } 
 
     /**
-     *  This is a test of the dequeueSong method: One removed, one song in playlist
+     * 4: This is a test of the dequeueSong method: One removed, one song in playlist
      */
     @Test
     public void dequeueSongTest1() {
@@ -93,7 +93,7 @@ public class SongTest1 {
     }
 
      /**
-     *  This is a test of the dequeueSong method: One removed, multiple songs in playlist
+     * 5: This is a test of the dequeueSong method: One removed, multiple songs in playlist
      */
     @Test
     public void dequeueSongTest2() {
@@ -110,7 +110,7 @@ public class SongTest1 {
     }
 
      /**
-     *  This is a test of the dequeueSong method: Multiple removed, multiple songs in playlist
+     * 6: This is a test of the dequeueSong method: Multiple removed, multiple songs in playlist
      */
     @Test
     public void dequeueSongTest3() {
@@ -128,7 +128,7 @@ public class SongTest1 {
     }
 
     /**
-     *  This is a test of the lengthSong method: One song in playlist
+     * 7: This is a test of the lengthSong method: One song in playlist
      */
     @Test
     public void lengthSongTest1() {
@@ -142,7 +142,7 @@ public class SongTest1 {
     }
 
     /**
-     *  This is a test of the lengthSong method: Multiple songs in playlist
+     * 8: This is a test of the lengthSong method: Multiple songs in playlist
      */
     @Test
     public void lengthSongTest2() {
@@ -158,7 +158,7 @@ public class SongTest1 {
     }
 
     /**
-     *  This is a test of the lengthSong method: No songs in playlist
+     * 9: This is a test of the lengthSong method: No songs in playlist
      */
     @Test
     public void lengthSongTest3() {
