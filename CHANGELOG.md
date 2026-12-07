@@ -75,6 +75,10 @@ the following form: YYYY.0M.0D.
 ## [2026.12.04]
 - Added: equal, toString, hashCode
 
+## [2026.12.06]
+- Updated: equal, toString, hashCode
+- Added Tests: equal, toString, hashCode
+- Updated all other tests.
 
 
 ## [2026.01.07]
