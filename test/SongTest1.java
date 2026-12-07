@@ -168,5 +168,9 @@ public class SongTest1 {
         int expectedLength = 0;
         assertEquals(expectedLength, actualLength);
     }
+    
+    /*
+    *  Common Methods(from Object) ----------------------------------------------
+    */
 
 }
