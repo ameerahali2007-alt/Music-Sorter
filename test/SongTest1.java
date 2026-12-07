@@ -13,7 +13,6 @@ public class SongTest1 {
     * Constructor ----------------------------------------------
     */
 
-    //Is this right?
     private MusicPlaylist1 createFromArgsTest(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {

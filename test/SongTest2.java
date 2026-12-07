@@ -1,5 +1,7 @@
 import static org.junit.Assert.assertEquals;
 
+import java.beans.Transient;
+
 import org.junit.Test;
 
 /**
@@ -34,7 +36,7 @@ public class SongTest2 {
     */
 
 
-    /*
+    /** 
     * 1: This is a test of the flipList method: One song in playlist
      */
     @Test
@@ -47,7 +49,7 @@ public class SongTest2 {
        assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 2: This is a test of the flipList method: Multiple song in playlist
      */
     @Test
@@ -62,7 +64,7 @@ public class SongTest2 {
        assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 3: This is a test of the flipList method: Multiple song in playlist
      */
     @Test
@@ -81,7 +83,7 @@ public class SongTest2 {
        assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 4: This is a test of the flipList method: No songs in playlist
      */
     @Test
@@ -93,7 +95,7 @@ public class SongTest2 {
        assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 5: This is a test of the frontOfList method: One song in playlist
      */
     @Test
@@ -105,7 +107,7 @@ public class SongTest2 {
         assertEquals(s1, front);
     }
 
-     /*
+     /**
     * 6: This is a test of the frontOfList method: More than one songs in playlist
      */
     @Test
@@ -120,7 +122,7 @@ public class SongTest2 {
     }
 
 
-    /*
+    /**
     * 7: This is a test of the replaceFront method: One song in playlist
      */
     @Test
@@ -135,7 +137,7 @@ public class SongTest2 {
         assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 8: This is a test of the replaceFront method: More than one songs in playlist
      */
     @Test
@@ -154,7 +156,7 @@ public class SongTest2 {
         assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 9: This is a test of the replaceFront method: More than one songs in playlist
      */
     @Test
@@ -171,7 +173,7 @@ public class SongTest2 {
         assertEquals(expected, test);
     }
 
-    /*
+    /**
     * 10: This is a test of the replaceFront method: More than one songs in playlist
     */
     @Test
@@ -189,7 +191,110 @@ public class SongTest2 {
         assertEquals(expected, test);
     }
 
+    /**
+    * 10: This is a test of the replaceFront method: No songs in playlist
+    */
+    @Test
+    public void replaceFrontTest4() {
+        Song s1 = new Song("Odo", "Ado");
 
+        MusicPlaylist1 test = this.createFromArgsTest();
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);
+
+        test.replaceFront(s1);
+
+        assertEquals(expected, test);
+    }
+
+    /**
+     *  Standard methods --------------------------------------------------------
+     */
+
+    /**
+     * 11: New instance test with no songs in the playlist
+     */
+    @Test 
+    public void testnewInstance1() {
+      MusicPlaylist1 test = this.createFromArgsTest();
+      
+      MusicPlaylist result = test.newInstance();
+      
+      assertEquals(0, result.length());
+      assertTrue(result instanceof MusicPlaylist1);
+    }
+
+    /**
+     * 12: New instance test with songs in the playlist
+     */
+     @Test 
+    public void testnewInstance2() {
+    Song s1 = new Song("Odo", "Ado");
+    Song s2 = new Song("Drip", "Ateez");
+    MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
+    MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
+      
+    MusicPlaylist result = test.newInstance();
+      
+      assertEquals(0, result.length());
+      assertTrue(result instanceof MusicPlaylist1);
+      assertEquals(expected, test);
+    }
+
+    /**
+     * 13: TransferFrom test: More than one songs in the playlist
+     */
+    @Test
+    public void testTransferFrom1() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        
+        MusicPlaylist1 origins = this.createFromArgsTest(s1, s2);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
+        MusicPlaylist1 test = this.createFromArgsTest();
+    
+        
+        test.transferFrom(origins);
+       
+        assertEquals(expected, test); 
+        assertEquals(0, origins.length());
+    }
+
+     /**
+     * 14: TransferFrom test: One song in the playlist
+     */
+    @Test
+    public void testTransferFrom2() {
+        Song s1 = new Song("Odo", "Ado");
+        
+        MusicPlaylist1 origins = this.createFromArgsTest(s1);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);
+        MusicPlaylist1 test = this.createFromArgsTest();
+    
+        
+        test.transferFrom(origins);
+       
+        assertEquals(expected, test); 
+        assertEquals(0, origins.length());
+    }
+
+     /**
+     * 15: TransferFrom test: Non-empty playlist becoming an empty playlist
+     */
+    @Test
+    public void testTransferFrom3() {
+        Song s1 = new Song("Odo", "Ado");
+        
+        MusicPlaylist1 origins = this.createFromArgsTest();
+        MusicPlaylist1 expected = this.createFromArgsRef();
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        
+        test.transferFrom(origins);
+       
+        assertEquals(expected, test); 
+        assertEquals(0, origins.length());
+    }
+
+    
 
 
 
