@@ -4,9 +4,6 @@ import components.standard.Standard;
  * First-in-first-out (FIFO) Music Playlist Kernel component with primary
  * methods. (Note: by package-wide convention, all references are non-null.)
  *
- * @param Song
- *            type of {@code MusicPlaylistKernel} entries
- *
  * @iterator ~this.seen * ~this.unseen = this
  */
 
@@ -22,7 +19,6 @@ public interface MusicPlaylistKernel
      * @updates this
      * @ensures {@code this = #this * <x>}
      */
-
     void enqueueSong(Song x);
 
     /**
@@ -33,7 +29,6 @@ public interface MusicPlaylistKernel
      * @requires {@code this /= <>}
      * @ensures {@code #this = <dequeueSong> * this}
      */
-
     Song dequeueSong();
 
     /**

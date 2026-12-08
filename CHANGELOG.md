@@ -66,7 +66,7 @@ the following form: YYYY.0M.0D.
 - Fixing bugs with the test and main.
 
 ## [2026.11.29]
-- working on fixing teacher comments: 
+- working on fixing teacher comments:
 
 ## [2026.12.03]
 - Hate that I've been so busy lol
@@ -82,7 +82,17 @@ the following form: YYYY.0M.0D.
 
 ## [2026.12.07]
 - Updating the test for Secondary and playlist1 methods
-- Updating Main2: Making "juggling more than one instance of an object" and combining them. 
+- Updating Main2: Making "juggling more than one instance of an object" and combining them.
+
+## [2026.12.08]
+- Updating Song Test file 1
+- Updating Song Test file 2
+- Fixed Equal Method
+- Fixing toString Testing
+- Fixing replaceFrontTestMany()
+- Fixing frontOfList()
+- Added Reflection to Direction
+
 
 
 ## [2026.01.07]

@@ -4,12 +4,10 @@ import java.util.Comparator;
  *
  * MusicPlaylistStandard.
  *
- * @param <T>
- *            the type of the elements in this playlist
- *
- *
  */
 public interface MusicPlaylist extends MusicPlaylistKernel {
+
+    // TODO: make sure contracts are complete. See frontOfList.
 
     /**
      * Flips the order of the songs in the given playlist.
@@ -40,7 +38,6 @@ public interface MusicPlaylist extends MusicPlaylistKernel {
      * @requires IS_TOTAL_PREORDER([relation computed by order.compare method])
      * @ensures perms(this, #this) and IS_SORTED(this, [relation computed by
      *          order.compare method])
-     * 
      */
     void sort(Comparator<Song> order);
 

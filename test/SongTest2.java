@@ -14,6 +14,12 @@ public class SongTest2 {
      * Constructor ----------------------------------------------
      */
 
+    /**
+     * Creates a music playlist for testing purposes.
+     *
+     * @param args
+     * @return MusicPlaylist1
+     */
     private MusicPlaylist1 createFromArgsTest(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {
@@ -22,6 +28,12 @@ public class SongTest2 {
         return playlist;
     }
 
+    /**
+     * Creates a music playlist for reference purposes.
+     *
+     * @param args
+     * @return MusicPlaylist1
+     */
     private MusicPlaylist1 createFromArgsRef(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {
@@ -35,10 +47,10 @@ public class SongTest2 {
      */
 
     /**
-     * 1: This is a test of the flipList method: One song in playlist
+     * 1: This is a test of the flipList method: One song in playlist.
      */
     @Test
-    public void flipListTest1() {
+    public void flipListTestOne() {
         Song s1 = new Song("Odo", "Ado");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
         MusicPlaylist1 expected = this.createFromArgsRef(s1);
@@ -48,10 +60,10 @@ public class SongTest2 {
     }
 
     /**
-     * 2: This is a test of the flipList method: Multiple song in playlist
+     * 2: This is a test of the flipList method: Multiple song in playlist.
      */
     @Test
-    public void flipListTest2() {
+    public void flipListTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
@@ -63,10 +75,10 @@ public class SongTest2 {
     }
 
     /**
-     * 3: This is a test of the flipList method: Multiple song in playlist
+     * 3: This is a test of the flipList method: Multiple song in playlist.
      */
     @Test
-    public void flipListTest3() {
+    public void flipListTestMoreMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
@@ -83,10 +95,10 @@ public class SongTest2 {
     }
 
     /**
-     * 4: This is a test of the flipList method: No songs in playlist
+     * 4: This is a test of the flipList method: No songs in playlist.
      */
     @Test
-    public void flipListTest4() {
+    public void flipListTestNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         MusicPlaylist1 expected = this.createFromArgsRef();
 
@@ -95,10 +107,10 @@ public class SongTest2 {
     }
 
     /**
-     * 5: This is a test of the frontOfList method: One song in playlist
+     * 5: This is a test of the frontOfList method: One song in playlist.
      */
     @Test
-    public void frontOfListTest1() {
+    public void frontOfListTestOne() {
         Song s1 = new Song("Odo", "Ado");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
 
@@ -108,10 +120,10 @@ public class SongTest2 {
 
     /**
      * 6: This is a test of the frontOfList method: More than one songs in
-     * playlist
+     * playlist.
      */
     @Test
-    public void frontOfListTest2() {
+    public void frontOfListTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
@@ -122,10 +134,10 @@ public class SongTest2 {
     }
 
     /**
-     * 7: This is a test of the replaceFront method: One song in playlist
+     * 7: This is a test of the replaceFront method: One song in playlist.
      */
     @Test
-    public void replaceFrontTest1() {
+    public void replaceFrontTestOne() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
@@ -138,10 +150,10 @@ public class SongTest2 {
 
     /**
      * 8: This is a test of the replaceFront method: More than one songs in
-     * playlist
+     * playlist.
      */
     @Test
-    public void replaceFrontTest2() {
+    public void replaceFrontTestMoreMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
@@ -157,10 +169,10 @@ public class SongTest2 {
 
     /**
      * 9: This is a test of the replaceFront method: More than one songs in
-     * playlist
+     * playlist.
      */
     @Test
-    public void replaceFrontTest3() {
+    public void replaceFrontTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
@@ -175,10 +187,10 @@ public class SongTest2 {
 
     /**
      * 10: This is a test of the replaceFront method: More than one songs in
-     * playlist
+     * playlist.
      */
     @Test
-    public void replaceFrontTest4() {
+    public void replaceFrontTestMany2() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Halazia", "Ateez");
@@ -192,10 +204,10 @@ public class SongTest2 {
     }
 
     /**
-     * 11: This is a test of the replaceFront method: No songs in playlist
+     * 11: This is a test of the replaceFront method: No songs in playlist.
      */
     @Test
-    public void replaceFrontTest5() {
+    public void replaceFrontTestOne2() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest();
@@ -211,7 +223,7 @@ public class SongTest2 {
      */
 
     /**
-     * 12: New instance test with no songs in the playlist
+     * 12: New instance test with no songs in the playlist.
      */
     @Test
     public void testnewInstance1() {
@@ -221,30 +233,16 @@ public class SongTest2 {
 
         assertEquals(0, result.length());
         assertTrue(result instanceof MusicPlaylist1);
+        // TODO: I don't think you need to do this. You only need one test case
+        // for this, and I would do what you normally do
+        // (i.e., test if two instances are equal)
     }
 
     /**
-     * 12: New instance test with songs in the playlist
+     * 13: TransferFrom test: More than one songs in the playlist.
      */
     @Test
-    public void testnewInstance2() {
-        Song s1 = new Song("Odo", "Ado");
-        Song s2 = new Song("Drip", "Ateez");
-        MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
-        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2);
-
-        MusicPlaylist result = test.newInstance();
-
-        assertEquals(0, result.length());
-        assertTrue(result instanceof MusicPlaylist1);
-        assertEquals(expected, test);
-    }
-
-    /**
-     * 13: TransferFrom test: More than one songs in the playlist
-     */
-    @Test
-    public void testTransferFrom1() {
+    public void testTransferFromMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
 
@@ -259,10 +257,10 @@ public class SongTest2 {
     }
 
     /**
-     * 14: TransferFrom test: One song in the playlist
+     * 14: TransferFrom test: One song in the playlist.
      */
     @Test
-    public void testTransferFrom2() {
+    public void testTransferFromOne() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 origins = this.createFromArgsTest(s1);
@@ -276,10 +274,10 @@ public class SongTest2 {
     }
 
     /**
-     * 15: TransferFrom test: Non-empty playlist becoming an empty playlist
+     * 15: TransferFrom test: Non-empty playlist becoming an empty playlist.
      */
     @Test
-    public void testTransferFrom3() {
+    public void testTransferFromNone() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 origins = this.createFromArgsTest();
@@ -291,13 +289,4 @@ public class SongTest2 {
         assertEquals(expected, test);
         assertEquals(0, origins.length());
     }
-
-    /**
-     * Iterator.
-     */
-    @Test
-    public void testIterator() {
-
-    }
-
 }

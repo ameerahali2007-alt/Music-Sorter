@@ -10,7 +10,7 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
     @Override
     public void flipList() {
 
-        while (this.length() > 1) {
+        if (this.length() > 1) {
             Song song = this.dequeueSong();
             // recursively flip the list
             this.flipList();
@@ -24,7 +24,14 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         assert s != null : "Violation of: s is not null";
         assert s != this : "Violation of: s is not this";
 
-        return s.dequeueSong();
+        Song front = s.dequeueSong();
+
+        while (s.length() > 0) {
+            Song song = s.dequeueSong();
+            this.enqueueSong(song);
+        }
+
+        return front;
     }
 
     @Override
@@ -57,6 +64,7 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
         Song oldFront = this.dequeueSong();
         this.enqueueSong(x);
+
         return oldFront;
 
     }
@@ -69,7 +77,9 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         int result = 0;
         int n = 2;
 
-        final int prime = 31;
+        final int prime = 17;
+        // TODO: justify this
+        //Explain the choice of prime number.
         final int multiplier = 37;
 
         //CHECKY:
@@ -87,17 +97,19 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
     //equals
     @Override
     public boolean equals(Object obj) {
-        boolean equals = false;
 
+        if (obj == null) {
+            return false;
+        }
         if (this == obj) {
-            equals = true;
+            return true;
         }
         if (!(obj instanceof MusicPlaylistSecondary)) {
-            equals = false;
+            return false;
         }
         MusicPlaylist q = (MusicPlaylist) obj;
         if (this.length() != q.length()) {
-            equals = false;
+            return false;
         }
 
         //PLEASE CHECKY:
@@ -107,11 +119,11 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
             Song x = itThis.next();
             Object y = itOther.next();
             if (!x.equals(y)) {
-                equals = false;
+                return false;
             }
         }
 
-        return equals;
+        return true;
     }
 
     //toString

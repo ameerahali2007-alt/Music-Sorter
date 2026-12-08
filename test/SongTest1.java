@@ -10,6 +10,13 @@ import org.junit.Test;
  */
 public class SongTest1 {
 
+    /**
+     * Creates a music playlist for testing purposes.
+     *
+     * @param args
+     * @return MusicPlaylist1 playlist createFromArgsTest
+     *
+     */
     private MusicPlaylist1 createFromArgsTest(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {
@@ -18,6 +25,12 @@ public class SongTest1 {
         return playlist;
     }
 
+    /**
+     * Creates a reference music playlist for testing purposes.
+     *
+     * @param args
+     * @return MusicPlaylist1 playlist createFromArgsRef
+     */
     private MusicPlaylist1 createFromArgsRef(Song... args) {
         MusicPlaylist1 playlist = new MusicPlaylist1();
         for (Song s : args) {
@@ -30,11 +43,13 @@ public class SongTest1 {
      * Constructor ----------------------------------------------
      */
 
+    // TODO: not in love with the naming conventions. I would mirror what they do: constructorZero, ConstructorOne, ConstructorMany.
+
     /**
-     * 1: This is a test of the constructor method: No songs in playlist
+     * 1: This is a test of the constructor method: No songs in playlist.
      */
     @Test
-    public void constructorTest1() {
+    public void constructorTestNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         MusicPlaylist1 expected = this.createFromArgsRef();
 
@@ -42,10 +57,10 @@ public class SongTest1 {
     }
 
     /**
-     * 2: This is a test of the constructor method: One song in playlist
+     * 2: This is a test of the constructor method: One song in playlist.
      */
     @Test
-    public void constructorTest2() {
+    public void constructorTestOne() {
         Song s1 = new Song("Odo", "Ado");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
         MusicPlaylist1 expected = this.createFromArgsRef(s1);
@@ -54,10 +69,10 @@ public class SongTest1 {
     }
 
     /**
-     * 3: This is a test of the constructor method: Multiple songs in playlist
+     * 3: This is a test of the constructor method: Multiple songs in playlist.
      */
     @Test
-    public void constructorTest3() {
+    public void constructorTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Dynamite", "BTS");
@@ -71,11 +86,11 @@ public class SongTest1 {
      * Kernel method ----------------------------------------------
      */
 
-    /*
-     * 1: This is a test of the enqueueSong method: One added
+    /**
+     * 1: This is a test of the enqueueSong method: One added.
      */
     @Test
-    public void enqueueSongTest1() {
+    public void enqueueSongTestOne() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest();
@@ -87,10 +102,10 @@ public class SongTest1 {
     }
 
     /**
-     * 2: This is a test of the enqueueSong method: Multiple added
+     * 2: This is a test of the enqueueSong method: Multiple added.
      */
     @Test
-    public void enqueueSongTest2() {
+    public void enqueueSongTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
 
@@ -102,11 +117,12 @@ public class SongTest1 {
         assertEquals(expected, test);
     }
 
+    // TODO: this doesn't test enqueue at all. Just do the same test as above but with even more songs already in the playlist.
     /**
-     * 3: This is a test of the enqueueSong method: None added
+     * 3: This is a test of the enqueueSong method: None added.
      */
     @Test
-    public void enqueueSongTest3() {
+    public void enqueueSongTestNone() {
 
         MusicPlaylist1 test = this.createFromArgsTest();
         MusicPlaylist1 expected = this.createFromArgsRef();
@@ -116,10 +132,10 @@ public class SongTest1 {
 
     /**
      * 4: This is a test of the dequeueSong method: One removed, one song in
-     * playlist
+     * playlist.
      */
     @Test
-    public void dequeueSongTest1() {
+    public void dequeueSongTestOne() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest(s1);
@@ -132,10 +148,10 @@ public class SongTest1 {
 
     /**
      * 5: This is a test of the dequeueSong method: One removed, multiple songs
-     * in playlist
+     * in playlist.
      */
     @Test
-    public void dequeueSongTest2() {
+    public void dequeueSongTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Dynamite", "BTS");
@@ -149,71 +165,61 @@ public class SongTest1 {
     }
 
     /**
-     * 6: This is a test of the dequeueSong method: Multiple removed, multiple
-     * songs in playlist
+     * 7: This is a test of the lengthSong method: One song in playlist.
      */
     @Test
-    public void dequeueSongTest3() {
-        Song s1 = new Song("Odo", "Ado");
-        Song s2 = new Song("Drip", "Ateez");
-        Song s3 = new Song("Dynamite", "BTS");
-
-        MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
-        MusicPlaylist1 expected = this.createFromArgsRef(s3);
-
-        test.dequeueSong();
-        test.dequeueSong();
-
-        assertEquals(expected, test);
-    }
-
-    /**
-     * 7: This is a test of the lengthSong method: One song in playlist
-     */
-    @Test
-    public void lengthSongTest1() {
+    public void lengthSongTestOne() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest(s1);
         int actualLength = test.length();
+
+        MusicPlaylist1 expected = this.createFromArgsRef(s1);
 
         int expectedLength = 1;
         assertEquals(expectedLength, actualLength);
+        assertEquals(expected, test);
+        // TODO: I would still make sure that test restores using assertEquals.
     }
 
     /**
-     * 8: This is a test of the lengthSong method: Multiple songs in playlist
+     * 8: This is a test of the lengthSong method: Multiple songs in playlist.
      */
     @Test
-    public void lengthSongTest2() {
+    public void lengthSongTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Dynamite", "BTS");
 
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
         int actualLength = test.length();
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2, s3);
 
-        int expectedLength = 3;
+        final int expectedLength = 3;
         assertEquals(expectedLength, actualLength);
+        assertEquals(expected, test);
     }
 
     /**
-     * 9: This is a test of the lengthSong method: No songs in playlist
+     * 9: This is a test of the lengthSong method: No songs in playlist.
      */
     @Test
-    public void lengthSongTest3() {
+    public void lengthSongTestNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         int actualLength = test.length();
 
-        int expectedLength = 0;
+        MusicPlaylist1 expected = this.createFromArgsRef();
+
+        final int expectedLength = 0;
         assertEquals(expectedLength, actualLength);
+        assertEquals(expected, test);
     }
 
     /**
-     * 10: This is a test of the clear method: No songs in playlist
+     * 10: This is a test of the clear method: No songs in playlist.
      */
     @Test
-    public void clearTest1() {
+    public void clearTestNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         test.clear();
 
@@ -222,10 +228,10 @@ public class SongTest1 {
     }
 
     /**
-     * 11: This is a test of the clear method: One song in playlist
+     * 11: This is a test of the clear method: One song in playlist.
      */
     @Test
-    public void clearTest2() {
+    public void clearTestOne() {
         Song s1 = new Song("Odo", "Ado");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
         test.clear();
@@ -235,10 +241,10 @@ public class SongTest1 {
     }
 
     /**
-     * 12: This is a test of the clear method: Multiple songs in playlist
+     * 12: This is a test of the clear method: Multiple songs in playlist.
      */
     @Test
-    public void clearTest3() {
+    public void clearTestMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Dynamite", "BTS");
@@ -250,41 +256,40 @@ public class SongTest1 {
     }
 
     /*
-     * Common Methods(from Object)
-     * ----------------------------------------------
+     * Common Methods(from Object)----------------------------------------------
      */
 
     /**
-     * 13: This is a test of the toString method: No songs in playlist
+     * 13: This is a test of the toString method: No songs in playlist.
      */
     @Test
-    public void testToString1() {
+    public void testToStringNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         String actualString = test.toString();
 
-        String expectedString = "[]";
+        String expectedString = "MusicPlaylistSecondary{length=0, songs=[]}";
         assertEquals(expectedString, actualString);
     }
 
     /**
-     * 14: This is a test of the toString method: One song in playlist
+     * 14: This is a test of the toString method: One song in playlist.
      */
     @Test
-    public void testToString2() {
+    public void testToStringOne() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest(s1);
         String actualString = test.toString();
 
-        String expectedString = "[Odo by Ado]";
+        String expectedString = "MusicPlaylistSecondary{length=1, songs=[Song[title=Odo, artist=Ado]]}";
         assertEquals(expectedString, actualString);
     }
 
     /**
-     * 15: This is a test of the toString method: Multiple songs in playlist
+     * 15: This is a test of the toString method: Multiple songs in playlist.
      */
     @Test
-    public void testToString3() {
+    public void testToStringMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         Song s3 = new Song("Dynamite", "BTS");
@@ -292,15 +297,15 @@ public class SongTest1 {
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
         String actualString = test.toString();
 
-        String expectedString = "[Odo by Ado, Drip by Ateez, Dynamite by BTS]";
+        String expectedString = "MusicPlaylistSecondary{length=3, songs=[Song[title=Odo, artist=Ado], Song[title=Drip, artist=Ateez], Song[title=Dynamite, artist=BTS]]}";
         assertEquals(expectedString, actualString);
     }
 
     /**
-     * 16: This is a test of the equals method: No songs in playlist
+     * 16: This is a test of the equals method: No songs in playlist.
      */
     @Test
-    public void testEquals1() {
+    public void testEqualsNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         MusicPlaylist1 expected = this.createFromArgsRef();
 
@@ -308,10 +313,10 @@ public class SongTest1 {
     }
 
     /**
-     * 17: This is a test of the equals method: One song in playlist
+     * 17: This is a test of the equals method: One song in playlist.
      */
     @Test
-    public void testEquals2() {
+    public void testEqualsOne() {
         Song s1 = new Song("Odo", "Ado");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
         MusicPlaylist1 expected = this.createFromArgsRef(s1);
@@ -320,10 +325,10 @@ public class SongTest1 {
     }
 
     /**
-     * 18: This is a test of the equals method: More than one songs in playlist
+     * 18: This is a test of the equals method: More than one songs in playlist.
      */
     @Test
-    public void testEquals3() {
+    public void testEqualsMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2);
@@ -333,10 +338,10 @@ public class SongTest1 {
     }
 
     /**
-     * 19: This is a test of the hashCode method: One song in playlist
+     * 19: This is a test of the hashCode method: One song in playlist.
      */
     @Test
-    public void testHashCode1() {
+    public void testHashCodeOne() {
         Song s1 = new Song("Odo", "Ado");
 
         MusicPlaylist1 test = this.createFromArgsTest(s1);
@@ -346,10 +351,10 @@ public class SongTest1 {
     }
 
     /**
-     * 20: This is a test of the hashCode method: One song in playlist
+     * 20: This is a test of the hashCode method: Multiple songs in playlist.
      */
     @Test
-    public void testHashCode2() {
+    public void testHashCodeMany() {
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
 
@@ -360,14 +365,21 @@ public class SongTest1 {
     }
 
     /**
-     * 21: This is a test of the hashCode method: No songs in playlist
+     * 21: This is a test of the hashCode method: No songs in playlist.
      */
     @Test
-    public void testHashCode3() {
+    public void testHashCodeNone() {
         MusicPlaylist1 test = this.createFromArgsTest();
         MusicPlaylist1 expected = this.createFromArgsRef();
 
         assertEquals(expected.hashCode(), test.hashCode());
+    }
+
+    /**
+     * 22: This is a test of sort method: More than one song in playlist.
+     */
+    @Test
+    public void sortTestMany() {
     }
 
 }

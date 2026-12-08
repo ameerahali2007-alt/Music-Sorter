@@ -6,9 +6,6 @@ import java.util.List;
  * Represents a music playlist that extends MusicPlaylistSecondary.
  * MusicPlaylist class extends MusicPlaylistSecondary.
  *
- * @param Song
- *            the type of the elements in this playlist
- *
  * @convetion $this.rep is not null and $this.rep does not contain null entries
  *
  *
@@ -30,7 +27,7 @@ public class MusicPlaylist1 extends MusicPlaylistSecondary {
      * Creator of initial representation.
      */
     private void createNewRep() {
-        this.rep = new LinkedList<Song>();
+        this.rep = new LinkedList<Song>(); // TODO: this is fine, but I would use ArrayList. To be honest, LinkedList might be more efficient since you're only adding/removing from one end.
     }
 
     /*
@@ -44,8 +41,11 @@ public class MusicPlaylist1 extends MusicPlaylistSecondary {
         this.createNewRep();
     }
 
-    /*
+    /**
      * Do I need this?
+     *
+     * @param song
+     *            the song to be added to the playlist
      */
     public MusicPlaylist1(Song song) {
         this.createNewRep();
@@ -74,14 +74,14 @@ public class MusicPlaylist1 extends MusicPlaylistSecondary {
         return this.rep.size();
     }
 
+    /*
+     * Standard methods --------------------------------------------------------
+     */
+
     @Override
     public final void clear() {
         this.createNewRep();
     }
-
-    /*
-     * Standard methods --------------------------------------------------------
-     */
 
     @SuppressWarnings("unchecked")
     @Override
