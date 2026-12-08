@@ -91,6 +91,8 @@ the following form: YYYY.0M.0D.
 - Fixing toString Testing
 - Fixing replaceFrontTestMany()
 - Fixing frontOfList()
+- Updating Sort
+- Adding Test for Sort
 - Added Reflection to Direction
 
 
