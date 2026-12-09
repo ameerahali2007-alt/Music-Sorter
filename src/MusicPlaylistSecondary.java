@@ -25,7 +25,7 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         assert s != this : "Violation of: s is not this";
 
         Song front = s.dequeueSong();
-
+        //Moves the new song to the front and the others to the back of the list:
         while (s.length() > 0) {
             Song song = s.dequeueSong();
             this.enqueueSong(song);
@@ -65,11 +65,15 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         Song oldFront = this.dequeueSong();
         this.enqueueSong(x);
 
+        //To move the new song to the front:
+        for (int i = 0; i < this.length() - 1; i++) {
+            Song song = this.dequeueSong();
+            this.enqueueSong(song);
+        }
+
         return oldFront;
 
     }
-
-    //Common Methods from Object.
 
     @Override
     public int hashCode() {
@@ -94,7 +98,10 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         return result;
     }
 
-    //equals
+    /**
+     * (non-Javadoc).
+     *
+     */
     @Override
     public boolean equals(Object obj) {
 
@@ -126,7 +133,11 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         return true;
     }
 
-    //toString
+    /**
+     * (non-Javadoc).
+     *
+     * @see java.lang.Object#toString()
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -143,7 +154,6 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
             }
         }
 
-        //CHECKY:
         sb.append("]}");
         return sb.toString();
     }

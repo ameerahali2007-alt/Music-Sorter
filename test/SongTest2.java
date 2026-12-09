@@ -113,8 +113,9 @@ public class SongTest2 {
     public void frontOfListTestOne() {
         Song s1 = new Song("Odo", "Ado");
         MusicPlaylist1 test = this.createFromArgsTest(s1);
+        MusicPlaylist1 helper = this.createFromArgsTest();
 
-        Song front = test.frontOfList(test);
+        Song front = helper.frontOfList(test);
         assertEquals(s1, front);
     }
 
@@ -129,7 +130,10 @@ public class SongTest2 {
         Song s3 = new Song("Halazia", "Ateez");
 
         MusicPlaylist1 test = this.createFromArgsTest(s1, s2, s3);
-        Song front = test.frontOfList(test);
+        //To make sure s and this are different!
+        MusicPlaylist1 helper = this.createFromArgsTest(s2, s3);
+
+        Song front = helper.frontOfList(test);
         assertEquals(s1, front);
     }
 
@@ -209,8 +213,9 @@ public class SongTest2 {
     @Test
     public void replaceFrontTestOne2() {
         Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
 
-        MusicPlaylist1 test = this.createFromArgsTest();
+        MusicPlaylist1 test = this.createFromArgsTest(s2);
         MusicPlaylist1 expected = this.createFromArgsRef(s1);
 
         test.replaceFront(s1);
