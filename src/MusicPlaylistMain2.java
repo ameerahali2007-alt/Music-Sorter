@@ -8,7 +8,6 @@ import components.simplewriter.SimpleWriter1L;
  */
 public class MusicPlaylistMain2 {
 
-    //Wait, can I put this here? Or is the a secodary method?
     /**
      * PartyMix: Combination of all the songs in the different playlists.
      *
