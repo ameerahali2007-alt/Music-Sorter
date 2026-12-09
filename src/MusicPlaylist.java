@@ -21,9 +21,9 @@ public interface MusicPlaylist extends MusicPlaylistKernel {
      * Returns the front song of the given playlist.
      *
      * @param s
-     * @return T
+     * @return song the old front of the list.
      *
-     * @requires
+     * @requires this /= <>
      * @ensures frontOfList = s.front()
      *
      */
@@ -46,7 +46,7 @@ public interface MusicPlaylist extends MusicPlaylistKernel {
      *
      * @param x
      *            the new front of this
-     * @return T the old front of this
+     * @return Song the old front of this
      * @updates this
      * @requires this /= <> and x /= null
      * @ensures this.front() = x
