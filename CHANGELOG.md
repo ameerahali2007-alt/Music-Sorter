@@ -94,6 +94,7 @@ the following form: YYYY.0M.0D.
 - Updating Sort
 - Adding Test for Sort
 - Added Reflection to Direction
+- Updating replaceFront() and frontOfList() to actually be the correct implementation
 
 
 

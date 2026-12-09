@@ -27,7 +27,7 @@ public class MusicPlaylist1 extends MusicPlaylistSecondary {
      * Creator of initial representation.
      */
     private void createNewRep() {
-        this.rep = new LinkedList<Song>(); // TODO: this is fine, but I would use ArrayList. To be honest, LinkedList might be more efficient since you're only adding/removing from one end.
+        this.rep = new LinkedList<Song>();
     }
 
     /*
