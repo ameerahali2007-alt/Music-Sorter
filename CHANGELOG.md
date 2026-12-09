@@ -98,6 +98,9 @@ the following form: YYYY.0M.0D.
 
 ## [2026.12.09] The final day:
 - Updating Sort and added test cases.
+- Polishing standard method
+- Polishing Kernel method
+- Polishing Secondary method
 
 ## [2026.01.07]
 

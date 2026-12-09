@@ -42,7 +42,6 @@ public class MusicPlaylist1 extends MusicPlaylistSecondary {
     }
 
     /**
-     * Do I need this?
      *
      * @param song
      *            the song to be added to the playlist
