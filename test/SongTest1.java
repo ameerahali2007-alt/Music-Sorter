@@ -117,15 +117,20 @@ public class SongTest1 {
         assertEquals(expected, test);
     }
 
-    // TODO: this doesn't test enqueue at all. Just do the same test as above but with even more songs already in the playlist.
     /**
      * 3: This is a test of the enqueueSong method: None added.
      */
     @Test
-    public void enqueueSongTestNone() {
+    public void enqueueSongTestManyMore() {
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+        Song s3 = new Song("Guerilla", "Ateez");
 
-        MusicPlaylist1 test = this.createFromArgsTest();
-        MusicPlaylist1 expected = this.createFromArgsRef();
+        MusicPlaylist1 test = this.createFromArgsTest(s1);
+        MusicPlaylist1 expected = this.createFromArgsRef(s1, s2, s3);
+
+        test.enqueueSong(s2);
+        test.enqueueSong(s3);
 
         assertEquals(expected, test);
     }
