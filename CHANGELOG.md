@@ -96,7 +96,8 @@ the following form: YYYY.0M.0D.
 - Added Reflection to Direction
 - Updating replaceFront() and frontOfList() to actually be the correct implementation
 
-
+## [2026.12.09] The final day:
+- Updating Sort and added test cases.
 
 ## [2026.01.07]
 

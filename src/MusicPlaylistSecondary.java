@@ -1,6 +1,9 @@
 import java.util.Comparator;
 import java.util.Iterator;
 
+import components.queue.Queue;
+import components.queue.Queue1L;
+
 /**
  *
  * MusicPlaylistSecondary.
@@ -38,22 +41,13 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
     public void sort(Comparator<Song> order) {
         assert order != null : "Violation of: order is not null";
 
-        MusicPlaylist sorted = this.newInstance();
+        Queue<Song> q = new Queue1L<>();
         while (this.length() > 0) {
-            Song min = this.dequeueSong();
-
-            for (int i = 0; i < sorted.length() - 1; i++) {
-                // removing the new front
-                Song compareMin = sorted.dequeueSong();
-                if (order.compare(min, compareMin) < 0) {
-                    this.enqueueSong(min);
-                    min = compareMin;
-                } else {
-                    this.enqueueSong(compareMin);
-                }
-                this.transferFrom(sorted);
-            }
-
+            q.enqueue(this.dequeueSong());
+        }
+        q.sort(order);
+        while (q.length() > 0) {
+            this.enqueueSong(q.dequeue());
         }
 
     }

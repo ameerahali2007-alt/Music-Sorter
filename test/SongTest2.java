@@ -1,6 +1,8 @@
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import java.util.Comparator;
+
 import org.junit.Test;
 
 /**
@@ -293,5 +295,29 @@ public class SongTest2 {
 
         assertEquals(expected, test);
         assertEquals(0, origins.length());
+    }
+
+    /**
+     * Need a clean up
+     */
+    @Test
+    public void testSort1() {
+        Comparator<Song> byName = new Comparator<>() {
+            @Override
+            public int compare(Song s1, Song s2) {
+                return String.CASE_INSENSITIVE_ORDER.compare(s1.title(),
+                        s2.title());
+            }
+        };
+
+        Song s1 = new Song("Odo", "Ado");
+        Song s2 = new Song("Drip", "Ateez");
+
+        MusicPlaylist1 origins = this.createFromArgsTest(s1, s2);
+        MusicPlaylist1 sorted = this.createFromArgsTest(s2, s1);
+
+        origins.sort(byName);
+
+        assertEquals(sorted, origins);
     }
 }
