@@ -10,6 +10,9 @@ import components.queue.Queue1L;
  */
 public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
+    /**
+     * (non-Javadoc to make CheckStyle Happy).
+     */
     @Override
     public void flipList() {
 
@@ -22,6 +25,9 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
     }
 
+    /**
+     * (non-Javadoc to make CheckStyle Happy).
+     */
     @Override
     public Song frontOfList(MusicPlaylist s) {
         assert s != null : "Violation of: s is not null";
@@ -37,6 +43,9 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         return front;
     }
 
+    /**
+     * (non-Javadoc to make CheckStyle Happy).
+     */
     @Override
     public void sort(Comparator<Song> order) {
         assert order != null : "Violation of: order is not null";
@@ -52,6 +61,9 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
     }
 
+    /**
+     * (non-Javadoc to make CheckStyle Happy).
+     */
     @Override
     public Song replaceFront(Song x) {
         assert x != null : "Violation of: x is not null";
@@ -69,6 +81,9 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
 
     }
 
+    /**
+     * (non-Javadoc to make CheckStyle Happy).
+     */
     @Override
     public int hashCode() {
         //Example
@@ -76,11 +91,13 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
         int n = 2;
 
         final int prime = 17;
-        // TODO: justify this
-        //Explain the choice of prime number.
-        final int multiplier = 37;
+        //I used the number 17 to give more unique numbers to the hash code
+        //Along with it also being a prime number.
 
-        //CHECKY:
+        final int multiplier = 37;
+        //This is also to make the hashCode more unique and efficient
+        //Also needing to be a prime number.
+
         Iterator<Song> it = this.iterator();
         int i = 0;
         while (i < n && it.hasNext()) {
@@ -93,7 +110,7 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
     }
 
     /**
-     * (non-Javadoc).
+     * (non-Javadoc to make CheckStyle Happy).
      *
      */
     @Override
@@ -113,7 +130,6 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
             return false;
         }
 
-        //PLEASE CHECKY:
         Iterator<Song> itThis = this.iterator();
         Iterator<?> itOther = q.iterator();
         while (itThis.hasNext() && itOther.hasNext()) {
@@ -128,9 +144,8 @@ public abstract class MusicPlaylistSecondary implements MusicPlaylist {
     }
 
     /**
-     * (non-Javadoc).
+     * (non-Javadoc to make CheckStyle Happy).
      *
-     * @see java.lang.Object#toString()
      */
     @Override
     public String toString() {
