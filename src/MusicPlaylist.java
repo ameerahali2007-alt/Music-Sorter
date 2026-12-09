@@ -7,8 +7,6 @@ import java.util.Comparator;
  */
 public interface MusicPlaylist extends MusicPlaylistKernel {
 
-    // TODO: make sure contracts are complete. See frontOfList.
-
     /**
      * Flips the order of the songs in the given playlist.
      *
@@ -21,8 +19,9 @@ public interface MusicPlaylist extends MusicPlaylistKernel {
      * Returns the front song of the given playlist.
      *
      * @param s
+     *            a MusicPlaylist
      * @return song the old front of the list.
-     *
+     * @aliases reference returned by {@code front}
      * @requires this /= <>
      * @ensures frontOfList = s.front()
      *
@@ -47,6 +46,7 @@ public interface MusicPlaylist extends MusicPlaylistKernel {
      * @param x
      *            the new front of this
      * @return Song the old front of this
+     * @aliases reference {@code x}
      * @updates this
      * @requires this /= <> and x /= null
      * @ensures this.front() = x
