@@ -76,18 +76,18 @@ a few sentences per question would be ideal.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+Personally, I believe I understand software development a lot better. Everything that we had learned in lecture, I had to put into practice and learn the hierarchy of our API. It helped me understand how coding works when it comes to creating your own methods. I also had to learn to manage my time and organize my workflow. Even though I feel like I understand it better now, I'm still learning how to put that understanding into practice.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+I had plenty of gaps in my knowledge; at first, I wasn't sure whether I was doing contracts correctly or how certain components even worked. I liked to address them by looking at the OSU API for Queues in particular. I went to office hours, and I relied on GeeksforGeeks and Google. It was really helpful for understanding why certain things work the way they do. I feel like I have a firm grasp on the OSU API hierarchy.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+After I took Software 1, I personally started to lose my passion for coding. I didn't enjoy it. I felt like it was tedious and unnecessarily hard. However, I feel like I've found that spark again because I got the opportunity to create something that I wanted to create.  It didn't feel like an assignment, and even though there were points when I was stressed, especially when I couldn't work on it for periods of time, I still had fun coding. Even though it feels like doing Software 2 projects is tedious and time-consuming, after doing this portfolio project, I understand why coding is so time-consuming. Even though there were times I got frustrated, I would still love to work on this project in the future and develop a front end.  I'm very grateful for this project because it makes me want to learn how to code and be more efficient with my code.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -95,25 +95,29 @@ a few sentences per question would be ideal.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+I really enjoyed learning how to use VSCode and GitHub because I constantly hear that these are things used in the workforce. I was also very proud of myself for being able to fill in the gaps when needed. I had to learn how to read an API properly and how to go from starting a component’s method to putting the pieces in place for it to properly work. It was really interesting to learn how to pick up on different things when trying to code. I'm also proud that I was able to polish it up and make it look nice, and fully understand how to create my own Javadocs.
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Learned to use VSCode and GitHub to develop and share the code.
+- Optimized workflow using VSCode and develop time management skills.
+- Building components from scratch and creating Javadoc.
+
+(I'm so sorry, I really tried.)
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+Originally, when I got into computer science, I did not want to be a software developer, and that still holds somewhat true. I just do not want to be a traditional software developer, as I would much rather work with mechanisms. So my current career trajectory has been more towards trying to find a job that combines both software and hardware. However, I am more interested in learning about the “traditional” software development role and would be more open to trying it out. However, being a software developer is still not my number one choice, especially with artificial intelligence taking over.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+I've really enjoyed learning how to use VSCode and GitHub, and I like being able to have the freedom to create what I want. I believe that the skills of being able to manage my time even while under stress will benefit me in the future. As for mentors in the future, I would love to stay in touch with my Software 2 Professor, as he has really opened my eyes to the different possibilities of my degree path. I'm really interested in Engineering Education and would love to learn more!
 
 ## Assignment Advice
 

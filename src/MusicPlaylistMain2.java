@@ -7,6 +7,24 @@ import components.simplewriter.SimpleWriter1L;
  * Main class for the Music Playlist application.
  */
 public class MusicPlaylistMain2 {
+
+    /**
+     * PartyMix: Combination of all the songs in the different playlists.
+     *
+     * @param playlists
+     *            the playlists to be combined
+     * @return the combined playlist
+     */
+    public static MusicPlaylist1 partyMix(MusicPlaylist1... playlists) {
+        MusicPlaylist1 combined = new MusicPlaylist1();
+        for (MusicPlaylist1 playlist : playlists) {
+            for (Song song : playlist) {
+                combined.enqueueSong(song);
+            }
+        }
+        return combined;
+    }
+
     /**
      * Entry point for the Music Playlist application.
      *
@@ -16,66 +34,47 @@ public class MusicPlaylistMain2 {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
 
-        //This version is for the clients:
+        //Juggling more than one instance of an object.
+        MusicPlaylist1 ateezMix = new MusicPlaylist1();
+        MusicPlaylist1 strayKidsMix = new MusicPlaylist1();
+        MusicPlaylist1 blackPinkMix = new MusicPlaylist1();
+        MusicPlaylist1 aespaMix = new MusicPlaylist1();
 
-        out.println(
-                "Hello, to begin, please enter the name of the playlist you would like to create: ");
-        String playlistName = in.nextLine();
+        //Ateez Mix:
+        ateezMix.enqueueSong(new Song("Crazy Form", "Ateez"));
+        ateezMix.enqueueSong(new Song("Halazia", "Ateez"));
+        ateezMix.enqueueSong(new Song("Guerilla", "Ateez"));
 
-        out.println("Welcome to the " + playlistName + " Playlist!");
-        MusicPlaylist1 playlist = new MusicPlaylist1();
+        //Stray Kids Mix:
+        strayKidsMix.enqueueSong(new Song("Case 143", "Stray Kids"));
+        strayKidsMix.enqueueSong(new Song("Maniac", "Stray Kids"));
+        strayKidsMix.enqueueSong(new Song("S-Class", "Stray Kids"));
 
-        out.println(
-                "Please enter the first song you would like to add to the playlist: ");
-        String firstSongName = in.nextLine();
-        out.println("Please enter the name of the artis: ");
-        String firstSongArtist = in.nextLine();
-        Song firstSong = new Song(firstSongName, firstSongArtist);
-        playlist.enqueueSong(firstSong);
+        //Black Pink Mix:
+        blackPinkMix.enqueueSong(new Song("Shut Down", "Black Pink"));
+        blackPinkMix.enqueueSong(new Song("Pink Venom", "Black Pink"));
+        blackPinkMix.enqueueSong(new Song("Typa Girl", "Black Pink"));
 
-        String nextMove = "";
+        //Aespa Mix:
+        aespaMix.enqueueSong(new Song("Drama", "Aespa"));
+        aespaMix.enqueueSong(new Song("Spicy", "Aespa"));
+        aespaMix.enqueueSong(new Song("WDA", "Aespa"));
 
-        while (!nextMove.equals("exit")) {
-            out.println(
-                    "What would you like to do next? (add, remove, view, length, exit)");
-            nextMove = in.nextLine();
+        //Party Mix: Combination of all the songs in the different playlists.
+        MusicPlaylist1 partyMix = partyMix(ateezMix, strayKidsMix, blackPinkMix,
+                aespaMix);
 
-            if (nextMove.equals("add")) {
-                //Add a song to the playlist
-                out.println("Please enter the song you would like to add: ");
+        //To Mix up the list more:
+        partyMix.flipList();
 
-                String newSongTitle = in.nextLine();
-                out.println(
-                        "Please enter the artist of the song you would like to add: ");
-                String newSongArtist = in.nextLine();
-                Song newSong = new Song(newSongTitle, newSongArtist);
-                playlist.enqueueSong(newSong);
-
-            } else if (nextMove.equals("remove")) {
-                //Remove a song from the playlist
-                Song removedSong = playlist.dequeueSong();
-                if (playlist.length() == 0) {
-                    out.println("The playlist is empty. No song to remove.");
-                } else {
-                    out.println("Removed song: " + removedSong);
-                }
-
-            } else if (nextMove.equals("view")) {
-                //View the current playlist
-                out.println("Current playlist: ");
-                for (int i = 0; i < playlist.length(); i++) {
-                    Song currectSong = playlist.dequeueSong();
-                    out.println(currectSong);
-                    playlist.enqueueSong(currectSong);
-                }
-            } else if (nextMove.equals("length")) {
-                //length of the current playlist
-                out.println("Current playlist length: " + playlist.length());
-
-            } else if (!nextMove.equals("exit")) {
-                out.println("Thank you for using the " + playlistName
-                        + " Playlist. Goodbye!");
-            }
+        //To display the list of songs in the partyMix playlist:
+        out.println("Party Mix Playlist: ");
+        for (Song song : partyMix) {
+            out.println(song);
         }
+
+        in.close();
+        out.close();
     }
+
 }

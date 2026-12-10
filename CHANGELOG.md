@@ -46,7 +46,7 @@ the following form: YYYY.0M.0D.
 - Fixed the code in Secondary
 - Renaming files (standard = MusicPlaylist)
 
-## [2026.10.28]
+## [2026.10.29]
 
 ## Added
 - MusicPlaylist1:
@@ -64,6 +64,48 @@ the following form: YYYY.0M.0D.
 ## [2026.11.12]
 - Fixed a few bugs in the main that deault with view.
 - Fixing bugs with the test and main.
+
+## [2026.11.29]
+- working on fixing teacher comments:
+
+## [2026.12.03]
+- Hate that I've been so busy lol
+- Updated Song Test 1: I was trying to update it based on teacher comment (confused :<)
+
+## [2026.12.04]
+- Added: equal, toString, hashCode
+
+## [2026.12.06]
+- Updated: equal, toString, hashCode
+- Added Tests: equal, toString, hashCode
+- Updated all other tests.
+
+## [2026.12.07]
+- Updating the test for Secondary and playlist1 methods
+- Updating Main2: Making "juggling more than one instance of an object" and combining them.
+
+## [2026.12.08]
+- Updating Song Test file 1
+- Updating Song Test file 2
+- Fixed Equal Method
+- Fixing toString Testing
+- Fixing replaceFrontTestMany()
+- Fixing frontOfList()
+- Updating Sort
+- Adding Test for Sort
+- Added Reflection to Direction
+- Updating replaceFront() and frontOfList() to actually be the correct implementation
+
+## [2026.12.09] The final day:
+- Updating Sort and added test cases.
+- Polishing standard method
+- Polishing Kernel method
+- Polishing Secondary method
+- Polishing MusicPlaylist1 method
+- Polishing Main1
+- Polishing Main2
+- Polishing SongTest1
+-
 
 ## [2026.01.07]
 

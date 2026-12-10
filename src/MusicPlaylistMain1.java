@@ -16,7 +16,7 @@ public class MusicPlaylistMain1 {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
 
-        //This version is for the me!:
+        //This version interacts with the client:
 
         out.println("Welcome to the City Pop Playlist!");
         MusicPlaylist1 playlist = new MusicPlaylist1();
@@ -71,5 +71,7 @@ public class MusicPlaylistMain1 {
                         "Thank you for using the City Pop Playlist. Goodbye!");
             }
         }
+        in.close();
+        out.close();
     }
 }
