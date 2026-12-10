@@ -1,5 +1,4 @@
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
 import java.util.Comparator;
 
@@ -239,10 +238,7 @@ public class SongTest2 {
         MusicPlaylist result = test.newInstance();
 
         assertEquals(0, result.length());
-        assertTrue(result instanceof MusicPlaylist1);
-        // TODO: I don't think you need to do this. You only need one test case
-        // for this, and I would do what you normally do
-        // (i.e., test if two instances are equal)
+        assertEquals(result, test);
     }
 
     /**
@@ -298,10 +294,12 @@ public class SongTest2 {
     }
 
     /**
-     * Need a clean up
+     * 16: Sorting method: Test sort by comparing two songs.
      */
     @Test
-    public void testSort1() {
+    public void testSortMany() {
+
+        //Creating the comparator to input into the sort method:
         Comparator<Song> byName = new Comparator<>() {
             @Override
             public int compare(Song s1, Song s2) {
@@ -310,6 +308,7 @@ public class SongTest2 {
             }
         };
 
+        //Songs:
         Song s1 = new Song("Odo", "Ado");
         Song s2 = new Song("Drip", "Ateez");
 

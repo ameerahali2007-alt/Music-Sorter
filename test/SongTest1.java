@@ -43,10 +43,8 @@ public class SongTest1 {
      * Constructor ----------------------------------------------
      */
 
-    // TODO: not in love with the naming conventions. I would mirror what they do: constructorZero, ConstructorOne, ConstructorMany.
-
     /**
-     * 1: This is a test of the constructor method: No songs in playlist.
+     * This is a test of the constructor method: No songs in playlist.
      */
     @Test
     public void constructorTestNone() {
@@ -57,7 +55,7 @@ public class SongTest1 {
     }
 
     /**
-     * 2: This is a test of the constructor method: One song in playlist.
+     * This is a test of the constructor method: One song in playlist.
      */
     @Test
     public void constructorTestOne() {
@@ -87,7 +85,7 @@ public class SongTest1 {
      */
 
     /**
-     * 1: This is a test of the enqueueSong method: One added.
+     * This is a test of the enqueueSong method: One added.
      */
     @Test
     public void enqueueSongTestOne() {
@@ -102,7 +100,7 @@ public class SongTest1 {
     }
 
     /**
-     * 2: This is a test of the enqueueSong method: Multiple added.
+     * This is a test of the enqueueSong method: Multiple added.
      */
     @Test
     public void enqueueSongTestMany() {
@@ -118,7 +116,7 @@ public class SongTest1 {
     }
 
     /**
-     * 3: This is a test of the enqueueSong method: None added.
+     * This is a test of the enqueueSong method: None added.
      */
     @Test
     public void enqueueSongTestManyMore() {
@@ -136,7 +134,7 @@ public class SongTest1 {
     }
 
     /**
-     * 4: This is a test of the dequeueSong method: One removed, one song in
+     * This is a test of the dequeueSong method: One removed, one song in
      * playlist.
      */
     @Test
@@ -152,8 +150,8 @@ public class SongTest1 {
     }
 
     /**
-     * 5: This is a test of the dequeueSong method: One removed, multiple songs
-     * in playlist.
+     * This is a test of the dequeueSong method: One removed, multiple songs in
+     * playlist.
      */
     @Test
     public void dequeueSongTestMany() {
@@ -170,7 +168,7 @@ public class SongTest1 {
     }
 
     /**
-     * 7: This is a test of the lengthSong method: One song in playlist.
+     * This is a test of the lengthSong method: One song in playlist.
      */
     @Test
     public void lengthSongTestOne() {
@@ -184,11 +182,10 @@ public class SongTest1 {
         int expectedLength = 1;
         assertEquals(expectedLength, actualLength);
         assertEquals(expected, test);
-        // TODO: I would still make sure that test restores using assertEquals.
     }
 
     /**
-     * 8: This is a test of the lengthSong method: Multiple songs in playlist.
+     * This is a test of the lengthSong method: Multiple songs in playlist.
      */
     @Test
     public void lengthSongTestMany() {
@@ -206,7 +203,7 @@ public class SongTest1 {
     }
 
     /**
-     * 9: This is a test of the lengthSong method: No songs in playlist.
+     * This is a test of the lengthSong method: No songs in playlist.
      */
     @Test
     public void lengthSongTestNone() {
@@ -221,7 +218,7 @@ public class SongTest1 {
     }
 
     /**
-     * 10: This is a test of the clear method: No songs in playlist.
+     * This is a test of the clear method: No songs in playlist.
      */
     @Test
     public void clearTestNone() {
@@ -233,7 +230,7 @@ public class SongTest1 {
     }
 
     /**
-     * 11: This is a test of the clear method: One song in playlist.
+     * This is a test of the clear method: One song in playlist.
      */
     @Test
     public void clearTestOne() {
@@ -246,7 +243,7 @@ public class SongTest1 {
     }
 
     /**
-     * 12: This is a test of the clear method: Multiple songs in playlist.
+     * This is a test of the clear method: Multiple songs in playlist.
      */
     @Test
     public void clearTestMany() {
@@ -265,7 +262,7 @@ public class SongTest1 {
      */
 
     /**
-     * 13: This is a test of the toString method: No songs in playlist.
+     * This is a test of the toString method: No songs in playlist.
      */
     @Test
     public void testToStringNone() {
@@ -277,7 +274,7 @@ public class SongTest1 {
     }
 
     /**
-     * 14: This is a test of the toString method: One song in playlist.
+     * This is a test of the toString method: One song in playlist.
      */
     @Test
     public void testToStringOne() {
@@ -291,7 +288,7 @@ public class SongTest1 {
     }
 
     /**
-     * 15: This is a test of the toString method: Multiple songs in playlist.
+     * This is a test of the toString method: Multiple songs in playlist.
      */
     @Test
     public void testToStringMany() {
@@ -307,7 +304,7 @@ public class SongTest1 {
     }
 
     /**
-     * 16: This is a test of the equals method: No songs in playlist.
+     * This is a test of the equals method: No songs in playlist.
      */
     @Test
     public void testEqualsNone() {
@@ -318,7 +315,7 @@ public class SongTest1 {
     }
 
     /**
-     * 17: This is a test of the equals method: One song in playlist.
+     * This is a test of the equals method: One song in playlist.
      */
     @Test
     public void testEqualsOne() {
@@ -330,7 +327,7 @@ public class SongTest1 {
     }
 
     /**
-     * 18: This is a test of the equals method: More than one songs in playlist.
+     * This is a test of the equals method: More than one songs in playlist.
      */
     @Test
     public void testEqualsMany() {
@@ -343,7 +340,7 @@ public class SongTest1 {
     }
 
     /**
-     * 19: This is a test of the hashCode method: One song in playlist.
+     * This is a test of the hashCode method: One song in playlist.
      */
     @Test
     public void testHashCodeOne() {
@@ -356,7 +353,7 @@ public class SongTest1 {
     }
 
     /**
-     * 20: This is a test of the hashCode method: Multiple songs in playlist.
+     * This is a test of the hashCode method: Multiple songs in playlist.
      */
     @Test
     public void testHashCodeMany() {
@@ -370,7 +367,7 @@ public class SongTest1 {
     }
 
     /**
-     * 21: This is a test of the hashCode method: No songs in playlist.
+     * This is a test of the hashCode method: No songs in playlist.
      */
     @Test
     public void testHashCodeNone() {
@@ -381,7 +378,7 @@ public class SongTest1 {
     }
 
     /**
-     * 22: This is a test of sort method: More than one song in playlist.
+     * This is a test of sort method: More than one song in playlist.
      */
     @Test
     public void sortTestMany() {

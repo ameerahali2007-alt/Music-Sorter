@@ -101,6 +101,11 @@ the following form: YYYY.0M.0D.
 - Polishing standard method
 - Polishing Kernel method
 - Polishing Secondary method
+- Polishing MusicPlaylist1 method
+- Polishing Main1
+- Polishing Main2
+- Polishing SongTest1
+-
 
 ## [2026.01.07]
 
