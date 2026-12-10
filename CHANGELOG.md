@@ -105,7 +105,7 @@ the following form: YYYY.0M.0D.
 - Polishing Main1
 - Polishing Main2
 - Polishing SongTest1
--
+- Polishing SongTest2
 
 ## [2026.01.07]
 
